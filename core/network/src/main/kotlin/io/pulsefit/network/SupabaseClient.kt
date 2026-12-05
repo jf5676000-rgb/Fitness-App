@@ -66,7 +66,7 @@ class SupabaseClient(
     }
 
     /** PostgREST read: GET /rest/v1/{table}?{query} */
-    suspend inline fun <reified T> select(table: String, query: String = ""): List<T> {
+    suspend fun <reified T> select(table: String, query: String = ""): List<T> {
         val response = authorizedRequest {
             method = HttpMethod.Get
             url { takeFrom("${config.url}/rest/v1/$table?$query") }
@@ -76,7 +76,7 @@ class SupabaseClient(
     }
 
     /** PostgREST upsert: POST with Prefer: resolution=merge-duplicates. */
-    suspend inline fun <reified T> upsert(table: String, rows: List<T>, onConflict: String): HttpResponse {
+    suspend fun <reified T> upsert(table: String, rows: List<T>, onConflict: String): HttpResponse {
         val response = authorizedRequest {
             method = HttpMethod.Post
             url { takeFrom("${config.url}/rest/v1/$table?on_conflict=$onConflict") }

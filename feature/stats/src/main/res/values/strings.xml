@@ -19,7 +19,6 @@
     <string name="summary_empty_action">Configurer Health Connect</string>
     <string name="summary_error_title">Données indisponibles</string>
     <string name="summary_error_message">Impossible de lire vos données pour le moment.</string>
-    <string name="metric_steps">pas</string>
 
     <!-- Détails -->
     <string name="details_title">Détails</string>
