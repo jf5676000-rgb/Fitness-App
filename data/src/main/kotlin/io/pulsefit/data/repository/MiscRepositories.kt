@@ -79,7 +79,7 @@ class PreferencesRepositoryImpl @Inject constructor(
         return UserPreferences(
             units = if (entity.units == "imperial") UnitSystem.Imperial else UnitSystem.Metric,
             language = entity.language,
-            maxHeartRate = entity.maxHeartRate,
+            maxHeartRate = entity.maxHeartRateOverride,
             silenceStartHour = entity.silenceStartHours,
             silenceEndHour = entity.silenceEndHours,
             notifyActivityReminders = entity.notifyActivityReminders,
@@ -119,7 +119,7 @@ class PreferencesRepositoryImpl @Inject constructor(
     }
 
     override suspend fun setMaxHeartRate(bpm: Int?) = mutate {
-        it.copy(maxHeartRate = bpm)
+        it.copy(maxHeartRateOverride = bpm)
     }
 
     override suspend fun setNotification(name: NotificationKey, enabled: Boolean) = mutate { row ->
