@@ -56,8 +56,4 @@ abstract class PulseFitDatabase : RoomDatabase() {
     companion object {
         const val NAME = "pulsefit.db"
     }
-
-    companion object {
-        const val NAME = "pulsefit.db"
-    }
 }

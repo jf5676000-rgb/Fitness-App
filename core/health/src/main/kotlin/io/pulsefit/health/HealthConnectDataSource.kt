@@ -7,7 +7,7 @@ import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
-import androidx.health.connect.client.records.TotalCaloriesRecord
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
@@ -73,7 +73,7 @@ class HealthConnectDataSource @Inject constructor(
             AggregateRequest(
                 metrics = setOf(
                     StepsRecord.COUNT_TOTAL,
-                    TotalCaloriesRecord.ACTIVE_CALORIES_TOTAL,
+                    ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL,
                     HeartRateRecord.BPM_AVG,
                     HeartRateRecord.BPM_MIN,
                 ),
@@ -97,7 +97,7 @@ class HealthConnectDataSource @Inject constructor(
         DayAggregate(
             date = date,
             steps = steps.toInt(),
-            activeCalories = (aggregate[TotalCaloriesRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0).toInt(),
+            activeCalories = (aggregate[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0).toInt(),
             avgHeartRate = aggregate[HeartRateRecord.BPM_AVG]?.toInt(),
             restingHeartRate = aggregate[HeartRateRecord.BPM_MIN]?.toInt(),
             heartRateSamples = hrSamples,

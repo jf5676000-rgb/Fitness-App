@@ -47,8 +47,8 @@ data class WorkoutEntity(
     val avgPaceSecPerKm: Int?,
     val elevationGainMeters: Double?,
     val createdAt: Instant,
-    @ColumnInfo(defaultValue = "0") val deleted: Boolean = false,
-    @ColumnInfo(defaultValue = "1") val pendingSync: Boolean = true,
+    @ColumnInfo(defaultValue = "0") override val deleted: Boolean = false,
+    @ColumnInfo(defaultValue = "1") override val pendingSync: Boolean = true,
     override val updatedAt: Instant = startTime,
     override val serverUpdatedAt: Instant? = null,
 ) : SyncableRow
