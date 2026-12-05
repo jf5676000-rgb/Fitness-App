@@ -10,6 +10,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
   JAVA_VERSION: "17"
   GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3g -Dorg.gradle.daemon=false"
@@ -86,18 +90,32 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/setup-gradle@v4
       - name: Assemble debug
-        # `tee` + re-emission en ::error:: : les logs bruts du runner ne sont pas
-        # toujours exploitables, les annotations le sont.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
         run: |
           chmod +x ./gradlew
           set +e
           ./gradlew :app:assembleDebug --console=plain 2>&1 | tee /tmp/build.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            # une seule annotation, multi-ligne : GitHub plafonne a 10 annotations par etape
-            # 120 dernieres lignes : les erreurs resources/AAPT arrivent juste avant la fin
-            detail=$(tail -n 120 /tmp/build.log)
-            echo "::error title=Echec assembleDebug::$detail"
+            # GitHub tronque les annotations : on publie l'extrait dans la PR, lisible par l'agent
+            detail=$(grep -n -A40 -E "FAILURE: Build failed|What went wrong" /tmp/build.log | head -80)
+            [ -z "$detail" ] && detail=$(tail -n 80 /tmp/build.log)
+            {
+              echo "### Echec :app:assembleDebug"
+              echo '```'
+              echo "$detail"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$PR_NUMBER" ]; then
+              PR_NUMBER=$(gh pr list --head "$GITHUB_REF_NAME" --json number --jq '.[0].number' 2>/dev/null || true)
+            fi
+            if [ -n "$GH_TOKEN" ] && [ -n "$PR_NUMBER" ]; then
+              printf '**Echec `:app:assembleDebug`**\n\n```\n%s\n```\n' "$detail" \
+                | gh pr comment "$PR_NUMBER" --body-file -
+            fi
+            echo "::error title=Echec assembleDebug::voir le commentaire de PR / resume du job"
             exit "$code"
           fi
       - name: Assemble release bundle (unsigned when no keystore secret is set)
