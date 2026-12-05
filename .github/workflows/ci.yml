@@ -95,8 +95,8 @@ jobs:
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
             # une seule annotation, multi-ligne : GitHub plafonne a 10 annotations par etape
-            detail=$(grep -E "^e: |error:|ERROR:|What went wrong|FAILED|Caused by:|Duplicate resources|AAPT" /tmp/build.log | head -25)
-            detail="$detail"$'\n'"--- 25 dernieres lignes ---"$'\n'"$(tail -n 25 /tmp/build.log)"
+            # 120 dernieres lignes : les erreurs resources/AAPT arrivent juste avant la fin
+            detail=$(tail -n 120 /tmp/build.log)
             echo "::error title=Echec assembleDebug::$detail"
             exit "$code"
           fi
