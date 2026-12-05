@@ -71,4 +71,5 @@
     <string name="auth_forgot_password">Forgot your password?</string>
     <string name="auth_offline_note_action">Continue without an account</string>
     <string name="auth_legal_note">By creating an account you accept the privacy policy. No health data is sent without your consent.</string>
+    <string name="settings_premium">Premium</string>
 </resources>

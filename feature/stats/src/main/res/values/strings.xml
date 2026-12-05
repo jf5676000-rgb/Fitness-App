@@ -128,4 +128,5 @@
     <string name="achievements_progress_ratio">%1$s / %2$s %3$s</string>
     <string name="unit_count">jours</string>
     <string name="sleep_quality_explanation">Calculé sur la durée de sommeil (%1$d h %2$02d), la part de sommeil profond (%3$d %%) et REM (%4$d %%), et le nombre de réveils (%5$d).</string>
+    <string name="unit_km">km</string>
 </resources>

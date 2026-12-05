@@ -116,4 +116,5 @@
     <string name="achievements_progress_ratio">%1$s / %2$s %3$s</string>
     <string name="unit_count">days</string>
     <string name="sleep_quality_explanation">Computed from sleep duration (%1$d h %2$02d), the deep (%3$d %%) and REM (%4$d %%) shares, and the number of awakenings (%5$d).</string>
+    <string name="unit_km">km</string>
 </resources>

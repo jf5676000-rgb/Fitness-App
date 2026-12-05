@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_home">Accueil</string>
+    <string name="nav_summary">Résumé</string>
+    <string name="nav_sessions">Séances</string>
+    <string name="nav_settings">Réglages</string>
     <string name="cd_back">Retour</string>
     <string name="cd_previous_period">Période précédente</string>
     <string name="cd_next_period">Période suivante</string>

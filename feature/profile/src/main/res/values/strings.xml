@@ -73,4 +73,5 @@
     <string name="auth_forgot_password">Mot de passe oublié ?</string>
     <string name="auth_offline_note_action">Continuer sans compte</string>
     <string name="auth_legal_note">En créant un compte, vous acceptez la politique de confidentialité. Aucune donnée de santé n\'est envoyée sans votre accord.</string>
+    <string name="settings_premium">Premium</string>
 </resources>
