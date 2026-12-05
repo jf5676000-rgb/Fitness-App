@@ -56,9 +56,17 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/setup-gradle@v4
       - name: JVM unit tests (domain, data, network, design system)
-        run: ./gradlew :domain:test :core:network:test :core:designsystem:test :data:test
+        run: |
+          chmod +x ./gradlew
+          set +e
+          ./gradlew :domain:test :core:network:test :core:designsystem:test :data:test --console=plain 2>&1 | tee /tmp/test.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E "^e: |^error:|FAILED|^\* What went wrong|Caused by" /tmp/test.log | head -40 | while IFS= read -r l; do echo "::error::$l"; done
+            exit "$code"
+          fi
       - name: Feature unit tests
-        run: ./gradlew :feature:home:testDebugUnitTest :feature:stats:testDebugUnitTest
+        run: ./gradlew :feature:home:testDebugUnitTest :feature:stats:testDebugUnitTest --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,9 +86,17 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/setup-gradle@v4
       - name: Assemble debug
+        # `tee` + re-emission en ::error:: : les logs bruts du runner ne sont pas
+        # toujours exploitables, les annotations le sont.
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleDebug
+          set +e
+          ./gradlew :app:assembleDebug --console=plain 2>&1 | tee /tmp/build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E "^e: |^error:|^What went wrong|^> Task .* FAILED|^\* What went wrong|Caused by" /tmp/build.log | head -40 | while IFS= read -r l; do echo "::error::$l"; done
+            exit "$code"
+          fi
       - name: Assemble release bundle (unsigned when no keystore secret is set)
         run: ./gradlew :app:bundleRelease
         env:
