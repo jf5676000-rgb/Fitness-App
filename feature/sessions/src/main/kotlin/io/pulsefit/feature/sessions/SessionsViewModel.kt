@@ -132,7 +132,7 @@ class SessionsViewModel @Inject constructor(
         val date = startTime.atZone(ZoneId.systemDefault()).toLocalDate()
         return SessionCardUi(
             id = id,
-            title = name,
+            title = name.orEmpty(),
             type = type,
             dateLabel = Format.relativeDate(date, LocalDate.now(), locale),
             timeLabel = Format.timeOfDay(

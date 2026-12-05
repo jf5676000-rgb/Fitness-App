@@ -93,7 +93,6 @@ class AchievementsViewModel @Inject constructor(
             targetLabel = targetLabel,
             unit = unitLabel,
             progress = fraction,
-            criterion = criterion,
         )
     }
 }
