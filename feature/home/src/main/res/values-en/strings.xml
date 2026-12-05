@@ -11,14 +11,6 @@
     <string name="activity_error_title">Could not load your activity</string>
     <string name="activity_error_message">Check your connection, then try again.</string>
     <string name="activity_hero_curve">Heart rate curve for the day</string>
-    <string name="metric_calories">Calories</string>
-    <string name="metric_distance">Distance</string>
     <string name="metric_heart">Heart rate</string>
-    <string name="action_retry">Try again</string>
     <string name="action_open">Open</string>
-    <string name="workout_type_run">Run</string>
-    <string name="workout_type_ride">Ride</string>
-    <string name="workout_type_hike">Hike</string>
-    <string name="workout_type_walk">Walk</string>
-    <string name="workout_type_other">Session</string>
 </resources>

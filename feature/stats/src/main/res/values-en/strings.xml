@@ -59,10 +59,7 @@
     <string name="achievements_counter">%1$d of %2$d unlocked</string>
     <string name="achievements_unlocked_on">Unlocked on %1$s</string>
     <string name="achievements_progress">Progress %1$s</string>
-    <string name="action_retry">Try again</string>
-    <string name="metric_calories">Calories</string>
     <string name="metric_steps">Steps</string>
-    <string name="metric_distance">Distance</string>
     <string name="metric_heart_rate">Heart rate</string>
     <string name="metric_bpm">bpm</string>
     <string name="summary_ring_description">Step goal progress: %1$s</string>

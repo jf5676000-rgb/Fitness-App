@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">PulseFit</string>
     <string name="nav_activity">Home</string>
-    <string name="action_retry">Try again</string>
     <string name="tracking_channel_name">Active session</string>
     <string name="tracking_notification_title">Active session</string>
     <string name="tracking_notification_message">GPS recording active · %1$s</string>

@@ -71,10 +71,7 @@
     <string name="achievements_unlocked_on">Débloqué le %1$s</string>
     <string name="achievements_progress">Progression %1$s</string>
 
-    <string name="action_retry">Réessayer</string>
-    <string name="metric_calories">Calories</string>
     <string name="metric_steps">Pas</string>
-    <string name="metric_distance">Distance</string>
     <string name="metric_heart_rate">Pouls</string>
     <string name="metric_bpm">bpm</string>
     <string name="summary_ring_description">Progression de l\'objectif de pas : %1$s</string>
