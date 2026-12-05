@@ -167,7 +167,7 @@ private fun RouteMap(points: List<Pair<Double, Double>>, modifier: Modifier = Mo
                         // Fit every point, then clamp the zoom so a 200 m loop is not
                         // blown up to street level nor a 40 km ride reduced to a dot.
                         val bounds = LatLngBounds.Builder().apply {
-                            coordinates.forEach { include(it) }
+                            coordinates.forEach { include(LatLng(it.latitude(), it.longitude())) }
                         }.build()
                         map.cameraPosition = CameraPosition.Builder()
                             .target(LatLng(points.first().first, points.first().second))

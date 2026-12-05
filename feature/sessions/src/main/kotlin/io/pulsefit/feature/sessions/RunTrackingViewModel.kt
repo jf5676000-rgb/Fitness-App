@@ -218,6 +218,7 @@ class RunTrackingViewModel @Inject constructor(
         maxHeartRate = maxHeartRate,
         avgPaceSecPerKm = avgPaceSecPerKm,
         elevationGainMeters = elevationGainMeters,
+        routeId = sessionId,
         createdAt = startedAt,
         updatedAt = Instant.now(),
     )
