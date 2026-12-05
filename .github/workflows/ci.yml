@@ -155,7 +155,13 @@ jobs:
       - name: Apply migrations from scratch
         run: supabase db reset --debug
       - name: RLS isolation test (user A cannot read user B)
-        run: supabase test db
+        run: |
+          # le harnais SQL est ecrit en assertions PL/pgSQL: psql s'arrete a la
+          # premiere erreur, ce qui rend le test bloquant pour la CI
+          for f in supabase/tests/*.sql; do
+            echo "== $f"
+            psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f "$f"
+          done
       - name: Stop local stack
         if: always()
         run: supabase stop --no-backup
