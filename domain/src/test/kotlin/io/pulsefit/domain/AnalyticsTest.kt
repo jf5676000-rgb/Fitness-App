@@ -43,7 +43,8 @@ class FormatTest {
     @Test
     fun `pace is minutes colon seconds per kilometre`() {
         assertEquals("6:22 /km", Format.pace(382, UnitSystem.Metric, fr))
-        assertEquals("6:22 /mi", Format.pace(382, UnitSystem.Imperial, fr).replace("10:15", "x"))
+        // 382 s/km converti en allure par mile, puis formate en minutes:secondes
+        assertEquals("10:15 /mi", Format.pace(382, UnitSystem.Imperial, fr))
     }
 
     @Test

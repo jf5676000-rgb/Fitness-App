@@ -93,7 +93,9 @@ class HealthRepositoryImpl @Inject constructor(
             // Samples are typically 1 minute apart in Health Connect.
             60 to sample.second.toInt()
         }
-        io.pulsefit.domain.analytics.Analytics.zoneMinutes(pairs, io.pulsefit.domain.analytics.Analytics.maxHeartRate(null, null))
+        val maxHr = io.pulsefit.domain.analytics.Analytics.maxHeartRate(null, null)
+        val minutes = io.pulsefit.domain.analytics.Analytics.zoneMinutes(pairs, maxHr)
+        io.pulsefit.domain.analytics.Analytics.zones(maxHr, minutes)
     }
 
     /** Active minutes fallback when Health Connect does not expose the metric. */

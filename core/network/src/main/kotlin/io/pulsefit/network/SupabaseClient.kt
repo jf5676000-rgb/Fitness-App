@@ -10,6 +10,7 @@ import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.header
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
+import io.ktor.client.request.url
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -17,6 +18,8 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import io.ktor.util.reflect.TypeInfo
+import io.ktor.util.reflect.typeInfo
 
 /**
  * Thin typed wrapper around the Supabase REST endpoints used by the app
@@ -66,22 +69,35 @@ class SupabaseClient(
     }
 
     /** PostgREST read: GET /rest/v1/{table}?{query} */
-    suspend inline fun <reified T> select(table: String, query: String = ""): List<T> {
+    suspend inline fun <reified T> select(table: String, query: String = ""): List<T> =
+        selectTyped(table, query, typeInfo<List<T>>())
+
+    @PublishedApi
+    internal suspend fun <T> selectTyped(table: String, query: String, info: TypeInfo): T {
         val response = authorizedRequest {
             method = HttpMethod.Get
-            url { takeFrom("${config.url}/rest/v1/$table?$query") }
+            url("${config.url}/rest/v1/$table?$query")
         }
         ensureSuccess(response)
-        return response.body()
+        return response.body(info)
     }
 
     /** PostgREST upsert: POST with Prefer: resolution=merge-duplicates. */
-    suspend inline fun <reified T> upsert(table: String, rows: List<T>, onConflict: String): HttpResponse {
+    suspend inline fun <reified T> upsert(table: String, rows: List<T>, onConflict: String): HttpResponse =
+        upsertTyped(table, rows, onConflict, typeInfo<List<T>>())
+
+    @PublishedApi
+    internal suspend fun <T> upsertTyped(
+        table: String,
+        rows: List<T>,
+        onConflict: String,
+        info: TypeInfo,
+    ): HttpResponse {
         val response = authorizedRequest {
             method = HttpMethod.Post
-            url { takeFrom("${config.url}/rest/v1/$table?on_conflict=$onConflict") }
+            url("${config.url}/rest/v1/$table?on_conflict=$onConflict")
             header("Prefer", "resolution=merge-duplicates,return=minimal")
-            setBody(rows)
+            setBody(rows, info)
         }
         ensureSuccess(response)
         return response
@@ -91,21 +107,30 @@ class SupabaseClient(
     suspend fun delete(table: String, filter: String): HttpResponse {
         val response = authorizedRequest {
             method = HttpMethod.Delete
-            url { takeFrom("${config.url}/rest/v1/$table?$filter") }
+            url("${config.url}/rest/v1/$table?$filter")
         }
         ensureSuccess(response)
         return response
     }
 
     /** RPC call, used by delete_account() on the server side. */
-    suspend inline fun <reified B, reified R> rpc(function: String, body: B): R {
+    suspend inline fun <reified B, reified R> rpc(function: String, body: B): R =
+        rpcTyped(function, body, typeInfo<B>(), typeInfo<R>())
+
+    @PublishedApi
+    internal suspend fun <B, R> rpcTyped(
+        function: String,
+        body: B,
+        bodyInfo: TypeInfo,
+        info: TypeInfo,
+    ): R {
         val response = authorizedRequest {
             method = HttpMethod.Post
-            url { takeFrom("${config.url}/rest/v1/rpc/$function") }
-            setBody(body)
+            url("${config.url}/rest/v1/rpc/$function")
+            setBody(body, bodyInfo)
         }
         ensureSuccess(response)
-        return response.body()
+        return response.body(info)
     }
 
     @PublishedApi

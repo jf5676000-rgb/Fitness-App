@@ -145,13 +145,14 @@ private fun SummaryContent(
                     }
                 }
                 Spacer(Modifier.height(8.dp))
+                // stringResource est @Composable : la description est calculee hors du bloc
+                val ringPercentLabel = "${state.ringPercent} %"
+                val ringDescription = stringResource(R.string.summary_ring_description, ringPercentLabel)
                 Text(
-                    text = stringResource(R.string.summary_percent_done, "${state.ringPercent} %"),
+                    text = stringResource(R.string.summary_percent_done, ringPercentLabel),
                     style = PfType.caption,
                     color = PfColors.TextSecondary,
-                    modifier = Modifier.semantics {
-                        contentDescription = stringResource(R.string.summary_ring_description, "${state.ringPercent} %")
-                    },
+                    modifier = Modifier.semantics { contentDescription = ringDescription },
                 )
             }
         }

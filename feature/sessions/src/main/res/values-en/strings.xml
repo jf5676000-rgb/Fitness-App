@@ -38,12 +38,6 @@
     <string name="run_gps_weak">Weak GPS signal</string>
     <string name="run_gps_good">Fair GPS signal</string>
     <string name="run_gps_locked">Precise GPS</string>
-    <string name="action_retry">Try again</string>
-    <string name="workout_type_run">Run</string>
-    <string name="workout_type_ride">Ride</string>
-    <string name="workout_type_hike">Hike</string>
-    <string name="workout_type_walk">Walk</string>
-    <string name="workout_type_other">Session</string>
     <string name="run_lock">Lock the screen</string>
     <string name="run_unlock">Unlock</string>
 </resources>

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 enum class SessionFilter(val label: String) {
@@ -80,7 +81,9 @@ class SessionsViewModel @Inject constructor(
         val (size, language, units) = rest
         val locale = Format.localeFor(language)
         workouts.observeByType(f.toType(), q).let { flow ->
-            kotlinx.coroutines.flow.map(flow) { list ->
+            // map explicite : la variante kotlinx.coroutines.flow.map(flow) ne laisse pas
+            // Kotlin inferer le type de retour dans un flatMapLatest
+            flow.map { list ->
                 val page = list.take(size)
                 if (list.isEmpty()) {
                     LoadState.Empty(if (q.isBlank() && f == SessionFilter.All) EmptyReason.NoSessions else EmptyReason.NoResults)
@@ -129,7 +132,7 @@ class SessionsViewModel @Inject constructor(
         val date = startTime.atZone(ZoneId.systemDefault()).toLocalDate()
         return SessionCardUi(
             id = id,
-            title = name,
+            title = name.orEmpty(),
             type = type,
             dateLabel = Format.relativeDate(date, LocalDate.now(), locale),
             timeLabel = Format.timeOfDay(

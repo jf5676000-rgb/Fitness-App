@@ -19,7 +19,6 @@
     <string name="summary_empty_action">Configurer Health Connect</string>
     <string name="summary_error_title">Données indisponibles</string>
     <string name="summary_error_message">Impossible de lire vos données pour le moment.</string>
-    <string name="metric_steps">pas</string>
 
     <!-- Détails -->
     <string name="details_title">Détails</string>
@@ -72,10 +71,7 @@
     <string name="achievements_unlocked_on">Débloqué le %1$s</string>
     <string name="achievements_progress">Progression %1$s</string>
 
-    <string name="action_retry">Réessayer</string>
-    <string name="metric_calories">Calories</string>
     <string name="metric_steps">Pas</string>
-    <string name="metric_distance">Distance</string>
     <string name="metric_heart_rate">Pouls</string>
     <string name="metric_bpm">bpm</string>
     <string name="summary_ring_description">Progression de l\'objectif de pas : %1$s</string>
@@ -127,7 +123,7 @@
     <string name="achievement_explorer_criterion">Enregistrer 5 itinéraires de plus de 500 m.</string>
     <string name="achievement_streak_criterion">Bouger 7 jours consécutifs.</string>
     <string name="achievements_progress_ratio">%1$s / %2$s %3$s</string>
-    <string name="unit_km">km</string>
     <string name="unit_count">jours</string>
     <string name="sleep_quality_explanation">Calculé sur la durée de sommeil (%1$d h %2$02d), la part de sommeil profond (%3$d %%) et REM (%4$d %%), et le nombre de réveils (%5$d).</string>
+    <string name="unit_km">km</string>
 </resources>

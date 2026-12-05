@@ -26,7 +26,9 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.ktor.client.core)
+    // api() : SyncEngine (:data) manipule des HttpResponse retournes par le client,
+    // donc le type doit rester visible des consommateurs.
+    api(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.json)

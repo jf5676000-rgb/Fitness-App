@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -162,13 +161,12 @@ private fun ZoneBars(state: HeartRateUiState) {
         )
         state.zones.forEachIndexed { index, zone ->
             val active = state.currentZoneIndex == index
+            val description = zoneDescription(zone, active)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
-                    .semantics {
-                        contentDescription = zoneDescription(zone, active)
-                    },
+                    .semantics { contentDescription = description },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
