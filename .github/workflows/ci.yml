@@ -100,7 +100,9 @@ jobs:
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
             # GitHub tronque les annotations : on publie l'extrait dans la PR, lisible par l'agent
-            detail=$(grep -n -A40 -E "FAILURE: Build failed|What went wrong" /tmp/build.log | head -80)
+            detail=$(grep -E "^e: |^w: .*error" /tmp/build.log | head -40)
+            [ -n "$detail" ] && detail="$detail"$'\n\n'
+            detail="$detail""$(grep -n -A25 -E "FAILURE: Build failed|What went wrong" /tmp/build.log | head -60)"
             [ -z "$detail" ] && detail=$(tail -n 80 /tmp/build.log)
             {
               echo "### Echec :app:assembleDebug"
