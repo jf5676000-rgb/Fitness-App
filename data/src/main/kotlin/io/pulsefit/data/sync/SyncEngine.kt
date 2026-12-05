@@ -23,7 +23,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -190,8 +190,7 @@ class SyncEngine @Inject constructor(
         }
     }
 
-    private suspend fun lastSyncAt(): String? =
-        kotlinx.coroutines.flow.first(dataStore.lastSyncAt)
+    private suspend fun lastSyncAt(): String? = dataStore.lastSyncAt.firstOrNull()
 
     // --------------------------------------------------------------- mappers
 
