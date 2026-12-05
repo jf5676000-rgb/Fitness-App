@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_promise_title">Vos progrès, sans bruit</string>
+    <string name="onboarding_promise_message">PulseFit lit vos pas, votre pouls et votre sommeil, suit vos séances au GPS et vous laisse le contrôle total de vos données.</string>
+    <string name="onboarding_continue">Continuer</string>
+    <string name="onboarding_back">Retour</string>
+    <string name="onboarding_health_title">Connecter Health Connect</string>
+    <string name="onboarding_health_message">Health Connect regroupe les données de santé de votre téléphone. PulseFit les lit pour calculer vos statistiques, et y écrit vos séances. Vous choisissez précisément les accès accordés.</string>
+    <string name="onboarding_health_action">Connecter Health Connect</string>
+    <string name="onboarding_health_skip">Plus tard</string>
+    <string name="onboarding_permissions_title">Localisation et notifications</string>
+    <string name="onboarding_permissions_message">La localisation sert uniquement à tracer vos courses pendant une séance. Les notifications servent aux rappels et alertes que vous choisissez. Rien n\'est demandé à l\'ouverture de l\'app.</string>
+    <string name="onboarding_permissions_action">Autoriser au démarrage d\'une séance</string>
+    <string name="onboarding_finish">Terminer</string>
+    <string name="onboarding_error_health">Health Connect n\'a pas été autorisé.</string>
+</resources>

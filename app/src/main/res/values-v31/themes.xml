@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ splash API: black background, product mark, no animation. -->
+    <style name="Theme.PulseFit.Splash" parent="Theme.PulseFit">
+        <item name="android:windowSplashScreenBackground">@color/pf_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">150</item>
+        <item name="android:postSplashScreenTheme">@style/Theme.PulseFit</item>
+    </style>
+</resources>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PulseFit — passe compacte 360 × 800 dp</title>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+  /* Compact pass: 360 x 800 dp. Same tokens, tighter gutters, display step 48.
+     Nothing below 12 sp; labels wrap instead of truncating. */
+  .phone{width:360px;height:800px;border-radius:24px;}
+  .scroll{padding:12px 12px 8px;}
+  .display{font-size:48px;line-height:52px;}
+  .headline{font-size:28px;line-height:34px;}
+  .segmented .seg{height:38px;font-size:12px;}
+  .card{padding:14px;border-radius:14px;}
+  .tile{padding:10px;}
+  .btn{height:48px;}
+  .navbar{height:62px;}
+  .label .t{font-size:14px;}
+  /* 200 % system font scale proof: everything reflows, nothing is ellipsised. */
+  .a11y-200 .phone{width:360px;height:800px;}
+  .a11y-200 .display{font-size:88px;line-height:96px;}
+  .a11y-200 .headline{font-size:52px;line-height:60px;}
+  .a11y-200 .title{font-size:32px;line-height:40px;}
+  .a11y-200 .body{font-size:26px;line-height:34px;}
+  .a11y-200 .caption{font-size:20px;line-height:26px;}
+  .a11y-200 .overline{font-size:20px;letter-spacing:.4px;}
+  .a11y-200 .btn{height:76px;font-size:26px;}
+  .a11y-200 .navbar .tab span{font-size:17px;line-height:1.15;letter-spacing:-.2px;text-align:center;}
+  /* Inside a fixed-size ring the caption scales with the ring (Compose uses
+     maxLines=2 + autosize), so it wraps instead of spilling over the stroke. */
+  .a11y-200 .ring-caption{font-size:14px;line-height:18px;max-width:150px;text-align:center;margin:0 auto;}
+  .a11y-200 .navbar .tab{padding:0 2px;}
+  .a11y-200 .body,.a11y-200 .caption,.a11y-200 .title{overflow-wrap:anywhere;}
+  .a11y-200 .listrow{min-height:84px;}
+</style>
+</head>
+<body>
+<header class="page"><h1>Passe compacte 360 × 800 dp</h1>
+<p>Les douze écrans sur le plus petit format encore courant. Les marges passent à 12 dp, la marche
+« display » à 48 sp, les libellés restent complets et les éléments tactiles font toujours au moins
+48 dp. Les deux derniers cadres montrent un agrandissement de police système à 200 % : le texte
+se répartit sur plusieurs lignes, il n'est jamais tronqué ni remplacé par des points de suspension.</p>
+</header>
+<div class="grid" id="screens"></div>
+<div class="a11y-200">
+  <div class="grid" id="a11y"></div>
+</div>
+<script src="core.js"></script><script src="screens.js"></script>
+<script>
+const grid = document.getElementById("screens");
+grid.innerHTML = screens.map(s => `<div class="item">${item(s.n, s.title, "360 × 800 dp")}${s.html}</div>`).join("");
+
+/* 200 % font scale: two representative dense screens. */
+const a11yGrid = document.getElementById("a11y");
+const big = screens.filter(s => [2, 6, 8].includes(s.n));
+a11yGrid.innerHTML = big.map(s => `<div class="item">
+  <div class="label"><span class="n">AA</span><span class="t">${s.title}</span><span class="d">police système 200 %</span></div>
+  ${s.html}
+</div>`).join("");
+</script>
+</body></html>

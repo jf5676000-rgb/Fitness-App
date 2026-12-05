@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_promise_title">Your progress, without the noise</string>
+    <string name="onboarding_promise_message">PulseFit reads your steps, heart rate and sleep, tracks your sessions with GPS, and leaves you in full control of your data.</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_health_title">Connect Health Connect</string>
+    <string name="onboarding_health_message">Health Connect gathers your phone\'s health data. PulseFit reads it to compute your statistics and writes your sessions back. You choose exactly which permissions you grant.</string>
+    <string name="onboarding_health_action">Connect Health Connect</string>
+    <string name="onboarding_health_skip">Later</string>
+    <string name="onboarding_permissions_title">Location and notifications</string>
+    <string name="onboarding_permissions_message">Location is only used to trace your runs during a session. Notifications are for the reminders and alerts you choose. Nothing is requested when the app opens.</string>
+    <string name="onboarding_permissions_action">Allow when a session starts</string>
+    <string name="onboarding_finish">Finish</string>
+    <string name="onboarding_error_health">Health Connect was not authorised.</string>
+</resources>

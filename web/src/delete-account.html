@@ -1,0 +1,59 @@
+<article class="article wrap">
+  <p class="eyebrow">Compte et données</p>
+  <h1>Supprimer mon compte PulseFit</h1>
+  <p class="updated">Dernière mise à jour : 5 décembre 2026</p>
+  <p>La suppression est définitive. Elle efface votre profil, vos séances, les points GPS de chaque
+  itinéraire, vos métriques quotidiennes, vos nuits de sommeil, vos objectifs et vos succès, côté
+  serveur comme sur l'appareil.</p>
+
+  <h2>Depuis l'application</h2>
+  <ol class="steps">
+    <li>Ouvrez PulseFit et allez dans <strong>Réglages</strong>.</li>
+    <li>Touchez <strong>Données et export</strong>, puis <strong>Supprimer mon compte</strong>.</li>
+    <li>Confirmez avec votre mot de passe. L'application appelle la fonction de suppression côté serveur,
+    puis purge la base locale et vous ramène à l'écran de connexion.</li>
+  </ol>
+  <p class="hint">Si vous n'arrivez pas à vous connecter, utilisez le formulaire ci-dessous : la demande
+  est traitée manuellement sous 30 jours.</p>
+
+  <h2>Par e-mail</h2>
+  <p>Envoyez un message depuis l'adresse associée à votre compte à
+  <a href="mailto:privacy@pulsefit.app?subject=Suppression%20de%20compte">privacy@pulsefit.app</a>
+  avec pour objet « Suppression de compte ». Aucune justification n'est demandée.</p>
+  <p>Vous pouvez aussi utiliser le formulaire de demande ci-dessous. Il ouvre votre application de
+  messagerie avec un message prérempli : rien n'est envoyé tant que vous ne validez pas vous-même
+  l'envoi. Nous n'enregistrons aucune donnée saisie dans cette page.</p>
+
+  <form id="delete-form" novalidate>
+    <div>
+      <label for="email">Adresse e-mail du compte</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+             placeholder="camille@pulsefit.app" aria-describedby="email-hint" required />
+      <p id="email-hint" class="hint">Utilisez l'adresse avec laquelle vous vous connectez.</p>
+    </div>
+    <div>
+      <label for="reason">Précision facultative</label>
+      <textarea id="reason" name="reason" rows="3" placeholder="Facultatif : utile pour améliorer l'application."></textarea>
+    </div>
+    <button class="destructive" type="submit">Demander la suppression</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <h2>Ce qui est supprimé, ce qui reste</h2>
+  <table class="spec">
+    <tbody>
+      <tr><th>Profil et identifiants</th><td>Supprimés immédiatement.</td></tr>
+      <tr><th>Séances, points GPS, métriques, sommeil</th><td>Supprimés immédiatement, sur le serveur et sur l'appareil.</td></tr>
+      <tr><th>Objectifs et succès</th><td>Supprimés immédiatement.</td></tr>
+      <tr><th>Données Health Connect</th><td>Non supprimées : elles appartiennent à Health Connect. Gérez-les depuis l'application Santé.</td></tr>
+      <tr><th>Sauvegardes techniques</th><td>Effacées sous 30 jours par rotation.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Supprimer seulement certaines données</h2>
+  <p>Si vous voulez conserver votre compte mais effacer l'historique, utilisez
+  <strong>Réglages → Données et export → Effacer l'historique local</strong>. Cette action ne touche pas
+  aux données synchronisées, et inversement.</p>
+</article>
+
+<script src="/delete-account.js" defer></script>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Résumé -->
+    <string name="summary_title">Résumé</string>
+    <string name="summary_percent_done">%1$s de l\'objectif atteint</string>
+    <string name="summary_more">Aller plus loin</string>
+    <string name="summary_details">Détails</string>
+    <string name="summary_details_subtitle">Calories, pas et distance par période</string>
+    <string name="summary_heart_rate">Fréquence cardiaque</string>
+    <string name="summary_heart_rate_subtitle">Courbe et zones cardiaques</string>
+    <string name="summary_sleep">Sommeil</string>
+    <string name="summary_sleep_subtitle">Durée, phases et qualité</string>
+    <string name="summary_goals">Objectifs</string>
+    <string name="summary_goals_subtitle">%1$d %% de l\'objectif hebdomadaire</string>
+    <string name="summary_achievements">Succès</string>
+    <string name="summary_achievements_subtitle">%1$d sur %2$d débloqués</string>
+    <string name="summary_empty_title">Pas encore de données</string>
+    <string name="summary_empty_message">Activez Health Connect ou démarrez une séance : vos pas, calories et distance apparaîtront ici.</string>
+    <string name="summary_empty_action">Configurer Health Connect</string>
+    <string name="summary_error_title">Données indisponibles</string>
+    <string name="summary_error_message">Impossible de lire vos données pour le moment.</string>
+    <string name="metric_steps">pas</string>
+
+    <!-- Détails -->
+    <string name="details_title">Détails</string>
+    <string name="details_chart_description">Histogramme des calories par période, avec axe gradué</string>
+    <string name="details_error_title">Statistiques indisponibles</string>
+    <string name="details_error_message">Impossible de calculer les statistiques de cette période.</string>
+    <string name="details_empty_title">Aucune donnée sur cette période</string>
+    <string name="details_empty_message">Choisissez une autre période ou synchronisez Health Connect.</string>
+
+    <!-- Fréquence cardiaque -->
+    <string name="heart_rate_title">Fréquence cardiaque</string>
+    <string name="heart_rate_bpm">bpm</string>
+    <string name="heart_rate_average">Moyenne</string>
+    <string name="heart_rate_max">Max</string>
+    <string name="heart_rate_min">Min</string>
+    <string name="heart_rate_zones">Zones cardiaques</string>
+    <string name="heart_rate_max_reference">Zones calculées sur une FC max de %1$d bpm (220 − âge, modifiable dans Réglages).</string>
+    <string name="heart_rate_chart_description">Courbe de fréquence cardiaque sur la période sélectionnée</string>
+    <string name="heart_rate_empty_title">Pas de mesure cardiaque</string>
+    <string name="heart_rate_empty_message">Autorisez la lecture du pouls dans Health Connect pour voir votre courbe.</string>
+
+    <!-- Sommeil -->
+    <string name="sleep_title">Sommeil</string>
+    <string name="sleep_phases_title">Phases de la nuit</string>
+    <string name="sleep_phase_awake">Éveillé</string>
+    <string name="sleep_phase_rem">REM</string>
+    <string name="sleep_phase_light">Léger</string>
+    <string name="sleep_phase_deep">Profond</string>
+    <string name="sleep_quality_title">Qualité</string>
+    <string name="sleep_deep_title">Sommeil profond</string>
+    <string name="sleep_awake_title">Éveils</string>
+    <string name="sleep_empty_title">Pas de nuit enregistrée</string>
+    <string name="sleep_empty_message">Synchronisez Health Connect pour importer vos phases de sommeil.</string>
+
+    <!-- Objectifs -->
+    <string name="goals_title">Objectifs</string>
+    <string name="goals_week_goal">de l\'objectif hebdomadaire</string>
+    <string name="goals_edit">Modifier les objectifs</string>
+    <string name="goals_edit_title">Modifier les objectifs</string>
+    <string name="goals_field_minutes">Minutes d\'activité par semaine</string>
+    <string name="goals_field_steps">Pas par jour</string>
+    <string name="goals_field_calories">Calories par jour</string>
+    <string name="goals_save">Enregistrer</string>
+    <string name="goals_reached">Atteint</string>
+    <string name="goals_in_progress">En cours</string>
+
+    <!-- Succès -->
+    <string name="achievements_title">Succès</string>
+    <string name="achievements_counter">%1$d sur %2$d débloqués</string>
+    <string name="achievements_unlocked_on">Débloqué le %1$s</string>
+    <string name="achievements_progress">Progression %1$s</string>
+
+    <string name="action_retry">Réessayer</string>
+    <string name="metric_calories">Calories</string>
+    <string name="metric_steps">Pas</string>
+    <string name="metric_distance">Distance</string>
+    <string name="metric_heart_rate">Pouls</string>
+    <string name="metric_bpm">bpm</string>
+    <string name="summary_ring_description">Progression de l\'objectif de pas : %1$s</string>
+    <string name="summary_step_goal">Objectif %1$s pas</string>
+    <string name="summary_comparison">%1$s %2$s</string>
+    <string name="trend_up">En hausse de %1$d pour cent, %2$s</string>
+    <string name="trend_down">En baisse de %1$d pour cent, %2$s</string>
+    <string name="trend_flat">Stable, %1$s</string>
+    <string name="period_day">JOUR</string>
+    <string name="period_week">SEMAINE</string>
+    <string name="period_month">MOIS</string>
+    <string name="period_year">ANNÉE</string>
+    <string name="details_tile_total">Total sur la période</string>
+    <string name="details_tile_cumulative">Cumul</string>
+    <string name="details_tile_average">Moyenne</string>
+    <string name="details_tile_per_day">Par jour</string>
+    <string name="details_tile_per_period">Par période</string>
+    <string name="details_comparison">%1$s %2$s</string>
+    <string name="details_vs_previous">vs semaine dernière</string>
+    <string name="zone_rest">Repos</string>
+    <string name="zone_light">Léger</string>
+    <string name="zone_cardio">Cardio</string>
+    <string name="zone_intense">Intense</string>
+    <string name="zone_max">Max</string>
+    <string name="zone_description">%1$s, de %2$d à %3$d bpm, %4$d minutes</string>
+    <string name="zone_description_current">%1$s, zone actuelle</string>
+    <string name="sleep_window">Couché %1$s · Réveil %2$s</string>
+    <string name="goals_minutes_title">Minutes d\'activité</string>
+    <string name="goals_steps_title">Pas quotidiens</string>
+    <string name="goals_calories_title">Calories actives</string>
+    <string name="goals_target_minutes">Objectif %1$s min / semaine</string>
+    <string name="goals_target_steps">Objectif %1$s pas / jour</string>
+    <string name="goals_target_calories">Objectif %1$s kcal / jour</string>
+    <string name="goals_error_required">Champ requis</string>
+    <string name="goals_error_number">Valeur numérique attendue</string>
+    <string name="goals_error_range">Entre %1$d et %2$d</string>
+    <string name="achievement_first_workout">Première séance</string>
+    <string name="achievement_ten_thousand_steps">10 000 pas</string>
+    <string name="achievement_first_five_k">5 km en course</string>
+    <string name="achievement_ten_k">10 km en course</string>
+    <string name="achievement_cyclist">Cycliste</string>
+    <string name="achievement_explorer">Explorateur</string>
+    <string name="achievement_streak">Régulier</string>
+    <string name="achievement_first_workout_criterion">Terminer une séance, quelle qu\'elle soit.</string>
+    <string name="achievement_ten_thousand_steps_criterion">Atteindre 10 000 pas sur une journée.</string>
+    <string name="achievement_first_five_k_criterion">Courir 5 km en une seule séance.</string>
+    <string name="achievement_ten_k_criterion">Courir 10 km en une seule séance.</string>
+    <string name="achievement_cyclist_criterion">Cumuler 50 km à vélo.</string>
+    <string name="achievement_explorer_criterion">Enregistrer 5 itinéraires de plus de 500 m.</string>
+    <string name="achievement_streak_criterion">Bouger 7 jours consécutifs.</string>
+    <string name="achievements_progress_ratio">%1$s / %2$s %3$s</string>
+    <string name="unit_km">km</string>
+    <string name="unit_count">jours</string>
+    <string name="sleep_quality_explanation">Calculé sur la durée de sommeil (%1$d h %2$02d), la part de sommeil profond (%3$d %%) et REM (%4$d %%), et le nombre de réveils (%5$d).</string>
+</resources>

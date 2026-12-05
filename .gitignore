@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/keystore.properties
+*.jks
+*.keystore
+**/build/
+node_modules/
+web/.vercel/
+.env
+.env.*

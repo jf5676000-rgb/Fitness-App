@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_title">Activité</string>
+    <string name="activity_hero_label">Durée active aujourd\'hui</string>
+    <string name="activity_start">Démarrer une séance</string>
+    <string name="activity_recent_sessions">Dernières séances</string>
+    <string name="activity_no_sessions">Vos séances apparaîtront ici dès la première sortie.</string>
+    <string name="activity_empty_title">Aucune donnée pour aujourd\'hui</string>
+    <string name="activity_empty_message">Connectez Health Connect dans les réglages, ou démarrez une séance pour commencer à suivre votre activité.</string>
+    <string name="activity_empty_action">Démarrer une séance</string>
+    <string name="activity_error_title">Impossible de charger votre activité</string>
+    <string name="activity_error_message">Vérifiez votre connexion, puis réessayez.</string>
+    <string name="activity_hero_curve">Courbe du pouls de la journée</string>
+    <string name="metric_calories">Calories</string>
+    <string name="metric_distance">Distance</string>
+    <string name="metric_heart">Pouls</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_open">Ouvrir</string>
+    <string name="workout_type_run">Course</string>
+    <string name="workout_type_ride">Vélo</string>
+    <string name="workout_type_hike">Randonnée</string>
+    <string name="workout_type_walk">Marche</string>
+    <string name="workout_type_other">Séance</string>
+</resources>

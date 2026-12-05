@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseFit</string>
+    <string name="nav_activity">Accueil</string>
+    <string name="nav_summary">Résumé</string>
+    <string name="nav_sessions">Séances</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="tracking_channel_name">Séance en cours</string>
+    <string name="tracking_notification_title">Séance en cours</string>
+    <string name="tracking_notification_message">Enregistrement GPS actif · %1$s</string>
+    <string name="tracking_action_pause">Pause</string>
+    <string name="tracking_action_resume">Reprendre</string>
+    <string name="tracking_action_stop">Arrêter</string>
+    <string name="app_tagline">Vos progrès, sans bruit</string>
+    <string name="settings_premium">Premium</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_km">km</string>
+    <string name="unit_bpm">bpm</string>
+    <string name="unit_steps">pas</string>
+    <string name="unit_min">min</string>
+</resources>

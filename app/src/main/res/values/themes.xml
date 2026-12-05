@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      The Compose theme owns every colour. This window theme only prevents a white
+      flash at cold start (pure black background) and keeps the system bars
+      transparent for edge-to-edge rendering.
+    -->
+    <style name="Base.Theme.PulseFit" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pf_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.PulseFit" parent="Base.Theme.PulseFit" />
+
+    <!-- Launch (splash) theme: identical background so the first frame is continuous. -->
+    <style name="Theme.PulseFit.Splash" parent="Theme.PulseFit">
+        <item name="android:windowBackground">@color/pf_background</item>
+        <item name="android:windowSplashScreenBackground">@color/pf_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">200</item>
+    </style>
+</resources>
