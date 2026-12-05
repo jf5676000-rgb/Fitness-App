@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors the Compose token PfColors.Background so the launch background is
+         already black: no white flash on cold start (< 2 s budget). -->
+    <color name="pf_background">#FF000000</color>
+    <color name="pf_accent">#FFFF5A1F</color>
+</resources>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="PulseFit : le suivi d'activité, du sommeil et de la fréquence cardiaque qui reste lisible. Hors-ligne d'abord, sans compte publicitaire." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="PulseFit" />
+  <meta property="og:description" content="Le suivi d'activité qui reste lisible. Android, hors-ligne d'abord." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="PulseFit, accueil">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M2 13.2h3.6L8 6.4l3.4 11.2 2.5-6 1.9 4.6H22" fill="none" stroke="#FF5A1F"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>PulseFit</span>
+      </a>
+      <nav class="site" aria-label="Navigation principale">
+        <a href="/#produit">Produit</a>
+        <a href="/#ecrans">Écrans</a>
+        <a href="/privacy">Confidentialité</a>
+        <a href="/delete-account">Supprimer mon compte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{body}}
+  </main>
+
+  <footer class="site">
+    <div class="wrap cols">
+      <div>
+        <div class="brand small">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M2 13.2h3.6L8 6.4l3.4 11.2 2.5-6 1.9 4.6H22" fill="none" stroke="#FF5A1F"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>PulseFit</span>
+        </div>
+        <p class="muted">Application Android de suivi d'activité. Conçue hors-ligne d'abord, synchronisée
+        avec Supabase, alimentée par Health Connect.</p>
+      </div>
+      <nav aria-label="Liens légaux">
+        <h2 class="foot">Documents</h2>
+        <a href="/privacy">Politique de confidentialité</a>
+        <a href="/delete-account">Supprimer son compte</a>
+        <a href="mailto:privacy@pulsefit.app">privacy@pulsefit.app</a>
+      </nav>
+      <nav aria-label="Ressources">
+        <h2 class="foot">Ressources</h2>
+        <a href="https://developer.android.com/health-and-fitness/guides/health-connect" rel="noopener">Health Connect</a>
+        <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>
+        <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a>
+      </nav>
+    </div>
+    <div class="wrap legal">
+      <p>© {{year}} PulseFit. Les données de santé restent sur votre téléphone, chiffrées au repos.</p>
+      <p>PulseFit n'est pas un dispositif médical et ne fournit aucun diagnostic.</p>
+    </div>
+  </footer>
+</body>
+</html>

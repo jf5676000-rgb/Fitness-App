@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_title">Activity</string>
+    <string name="activity_hero_label">Active time today</string>
+    <string name="activity_start">Start a session</string>
+    <string name="activity_recent_sessions">Recent sessions</string>
+    <string name="activity_no_sessions">Your sessions will appear here after your first outing.</string>
+    <string name="activity_empty_title">No data for today</string>
+    <string name="activity_empty_message">Connect Health Connect in settings, or start a session to begin tracking your activity.</string>
+    <string name="activity_empty_action">Start a session</string>
+    <string name="activity_error_title">Could not load your activity</string>
+    <string name="activity_error_message">Check your connection, then try again.</string>
+    <string name="activity_hero_curve">Heart rate curve for the day</string>
+    <string name="metric_calories">Calories</string>
+    <string name="metric_distance">Distance</string>
+    <string name="metric_heart">Heart rate</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_open">Open</string>
+    <string name="workout_type_run">Run</string>
+    <string name="workout_type_ride">Ride</string>
+    <string name="workout_type_hike">Hike</string>
+    <string name="workout_type_walk">Walk</string>
+    <string name="workout_type_other">Session</string>
+</resources>

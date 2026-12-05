@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PulseFit — états secondaires</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="page"><h1>États secondaires</h1>
+<p>Chaque écran important existe aussi en chargement, vide, erreur, permission refusée et hors-ligne.
+Le bandeau hors-ligne est discret et l'application reste utilisable : les données locales restent lisibles
+et les séances déjà enregistrées restent consultables.</p></header>
+<div class="grid" id="screens"></div>
+<script src="core.js"></script><script src="states.js"></script><script>
+const variants = [
+  { title: "Activité · chargement", body: S.loading("vos données"), nav: true, active: "activity" },
+  { title: "Activité · vide", body: S.empty("Aucune activité aujourd'hui", "Vos pas et vos séances apparaîtront ici dès que Health Connect sera synchronisé.", "Démarrer une séance"), nav: true, active: "activity" },
+  { title: "Activité · erreur", body: S.error("La synchronisation Health Connect a échoué. Vérifiez la connexion à l'application Santé."), nav: true, active: "activity" },
+  { title: "Séance · permission refusée", body: S.permission(), nav: false },
+  { title: "Résumé · hors-ligne", body: S.offline(S.empty("Rien à afficher", "Vos données seront recalculées dès le retour de la connexion. Vous pouvez continuer à utiliser l'application.")), nav: true, active: "summary" },
+  { title: "Séances · vide", body: S.empty("Aucune séance", "Vos courses, sorties vélo et randonnées sont enregistrées ici.", "Démarrer une séance"), nav: true, active: "sessions" },
+  { title: "Détails · chargement", body: S.loading("les détails"), nav: false },
+  { title: "Succès · erreur", body: S.error("Le calcul des succès a échoué. Reconnectez-vous pour réessayer."), nav: false },
+  { title: "Sommeil · pas de données", body: S.empty("Aucune nuit enregistrée", "Autorisez Health Connect à lire le sommeil pour voir vos phases ici.", "Ouvrir Health Connect"), nav: false },
+];
+document.getElementById("screens").innerHTML = variants.map((v, i) => `<div class="item">
+  <div class="label"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${v.title}</span></div>
+  ${phone({ title: v.title.includes("·") && ![1,2,3,5,6].includes(i + 1) ? v.title.split("·")[0].trim() : "", active: v.active || "activity", nav: v.nav, body: v.body })}
+</div>`).join("");
+</script>
+</body></html>

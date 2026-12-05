@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sessions_title">Séances</string>
+    <string name="sessions_search_hint">Rechercher une séance</string>
+    <string name="sessions_empty_title">Aucune séance</string>
+    <string name="sessions_empty_message">Vos séances enregistrées apparaîtront ici, filtrables par activité.</string>
+    <string name="sessions_start">Démarrer une séance</string>
+    <string name="sessions_error_title">Liste indisponible</string>
+    <string name="sessions_error_message">Impossible de lire vos séances pour le moment.</string>
+
+    <string name="session_detail_title">Séance</string>
+    <string name="session_detail_missing">Séance introuvable</string>
+    <string name="session_detail_missing_message">Cette séance a peut-être été supprimée.</string>
+    <string name="session_pace">Allure</string>
+    <string name="session_calories">Calories</string>
+    <string name="session_heart">Pouls moyen</string>
+    <string name="session_elevation">Dénivelé</string>
+    <string name="session_open_route">Voir l\'itinéraire</string>
+
+    <string name="route_title">Itinéraire</string>
+    <string name="route_empty_title">Pas d\'itinéraire</string>
+    <string name="route_empty_message">Cette séance ne contient pas de trace GPS.</string>
+    <string name="route_distance">Distance</string>
+    <string name="route_duration">Durée</string>
+    <string name="route_pace">Allure</string>
+    <string name="route_elevation">Profil d\'altitude</string>
+    <string name="route_elevation_description">Profil d\'altitude de la séance, avec axe gradué</string>
+
+    <string name="run_title">Course</string>
+    <string name="run_distance">Distance</string>
+    <string name="run_pace">Allure</string>
+    <string name="run_heart">Pouls</string>
+    <string name="run_calories">Calories</string>
+    <string name="run_pause">Mettre en pause</string>
+    <string name="run_resume">Reprendre</string>
+    <string name="run_stop_title">Terminer la séance ?</string>
+    <string name="run_stop_message">La séance sera enregistrée et ajoutée à vos statistiques.</string>
+    <string name="run_stop_confirm">Terminer</string>
+    <string name="run_stop_cancel">Continuer</string>
+    <string name="run_gps_searching">Recherche du signal GPS</string>
+    <string name="run_gps_weak">Signal GPS faible</string>
+    <string name="run_gps_good">Signal GPS correct</string>
+    <string name="run_gps_locked">GPS précis</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="workout_type_run">Course</string>
+    <string name="workout_type_ride">Vélo</string>
+    <string name="workout_type_hike">Randonnée</string>
+    <string name="workout_type_walk">Marche</string>
+    <string name="workout_type_other">Séance</string>
+    <string name="run_lock">Verrouiller l\'écran</string>
+    <string name="run_unlock">Déverrouiller</string>
+</resources>

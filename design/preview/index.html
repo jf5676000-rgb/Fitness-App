@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PulseFit — Aperçu des 12 écrans (référence design 412 × 915 dp)</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="page">
+  <h1>PulseFit — les 12 écrans</h1>
+  <p>Référence de rendu au format Android 412 × 915 dp, avec les vraies barres système. Toutes les valeurs
+  viennent de <code>design/tokens.json</code>, le même fichier qui génère le thème Compose : aucun écart possible
+  entre la maquette et l'application. Les corrections demandées sur la maquette d'origine sont appliquées
+  (libellés complets, barre d'onglets qui ne chevauche pas, zones cardiaques lisibles, bouton destructif rouge,
+  graphique de sommeil en phases, badges non tronqués).</p>
+</header>
+<div class="grid" id="screens"></div>
+<div class="note">
+  <h3>Comment lire cet aperçu</h3>
+  Ce fichier est la source des captures utilisées dans la fiche Play Store, dans Figma et dans le rapport final.
+  Il est servi par <code>npm run preview</code> (port 4173) et ouvert directement dans le navigateur de l'agent
+  pour la revue visuelle. Les états secondaires (chargement, vide, erreur, permission refusée, hors-ligne)
+  sont sur la page <code>states.html</code>, et la variante compacte 360 × 800 dp sur <code>compact.html</code>.
+</div>
+<script src="core.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>
