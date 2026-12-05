@@ -1,5 +1,6 @@
 package io.pulsefit.data.repository
 
+import io.pulsefit.data.sync.TokenState
 import io.pulsefit.database.dao.UserSettingsDao
 import io.pulsefit.database.entity.UserSettingsEntity
 import io.pulsefit.datastore.PfDataStore
@@ -29,7 +30,7 @@ class ProfileRepositoryImpl @Inject constructor(
     private val authApi: AuthApi,
     private val tokenStore: AuthTokenStore,
     private val config: SupabaseConfig,
-    private val syncTokenProvider: SyncTokenProvider,
+    private val tokenState: TokenState,
     private val storage: io.pulsefit.network.storage.StorageApi,
 ) : ProfileRepository {
 
@@ -76,7 +77,7 @@ class ProfileRepositoryImpl @Inject constructor(
     override suspend fun signOut() {
         tokenStore.clear()
         dataStore.setSession(null, null)
-        syncTokenProvider.clear()
+        tokenState.clear()
         settingsDao.upsert(
             (settingsDao.get() ?: emptySettings()).copy(
                 userId = null,
@@ -118,13 +119,13 @@ class ProfileRepositoryImpl @Inject constructor(
         // Purge locale après succès serveur (ordre imposé par la politique Play Store).
         dataStore.clear()
         tokenStore.clear()
-        syncTokenProvider.clear()
+        tokenState.clear()
         settingsDao.clear()
     }
 
     private suspend fun persistSession(session: AuthSession) {
         tokenStore.save(session)
-        syncTokenProvider.update(session.accessToken)
+        tokenState.update(session.accessToken)
         dataStore.setSession(session.userId, session.email)
         val current = settingsDao.get() ?: emptySettings()
         settingsDao.upsert(

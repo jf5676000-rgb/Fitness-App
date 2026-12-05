@@ -341,6 +341,3 @@ class TokenState @Inject constructor() {
         userId = null
     }
 }
-
-/** Alias used by the profile repository (kept separate for testability). */
-typealias SyncTokenProvider = TokenState
