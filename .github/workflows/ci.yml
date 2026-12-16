@@ -60,13 +60,33 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/setup-gradle@v4
       - name: JVM unit tests (domain, data, network, design system)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
         run: |
           chmod +x ./gradlew
           set +e
           ./gradlew :domain:test :core:network:test :core:designsystem:test :data:test --console=plain 2>&1 | tee /tmp/test.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            grep -E "^e: |^error:|FAILED|^\* What went wrong|Caused by" /tmp/test.log | head -40 | while IFS= read -r l; do echo "::error::$l"; done
+            detail=$(grep -E "^e: |^error:|FAILED|^\* What went wrong|Caused by" /tmp/test.log | head -40)
+            [ -n "$detail" ] && detail="$detail"$'\n\n'
+            detail="$detail""$(grep -n -A25 -E "FAILURE: Build failed|What went wrong" /tmp/test.log | head -60)"
+            [ -z "$detail" ] && detail=$(tail -n 80 /tmp/test.log)
+            {
+              echo "### Echec tests JVM"
+              echo '```'
+              echo "$detail"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$PR_NUMBER" ]; then
+              PR_NUMBER=$(gh pr list --head "$GITHUB_REF_NAME" --json number --jq '.[0].number' 2>/dev/null || true)
+            fi
+            if [ -n "$GH_TOKEN" ] && [ -n "$PR_NUMBER" ]; then
+              printf '**Echec tests JVM**\n\n```\n%s\n```\n' "$detail" \
+                | gh pr comment "$PR_NUMBER" --body-file -
+            fi
+            echo "::error title=Echec tests JVM::voir le commentaire de PR / resume du job"
             exit "$code"
           fi
       - name: Feature unit tests
