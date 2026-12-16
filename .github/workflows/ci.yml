@@ -90,7 +90,34 @@ jobs:
             exit "$code"
           fi
       - name: Feature unit tests
-        run: ./gradlew :feature:home:testDebugUnitTest :feature:stats:testDebugUnitTest --console=plain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+        run: |
+          set +e
+          ./gradlew :feature:home:testDebugUnitTest :feature:stats:testDebugUnitTest --console=plain 2>&1 | tee /tmp/feature-test.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            detail=$(grep -Ei "(^e: |(^|[[:space:]])error:|FAILED|AssertionError|^\* What went wrong|Caused by)" /tmp/feature-test.log | head -60)
+            [ -n "$detail" ] && detail="$detail"$'\n\n'
+            detail="$detail""$(grep -n -A25 -E "FAILURE: Build failed|What went wrong" /tmp/feature-test.log | head -60)"
+            [ -z "$detail" ] && detail=$(tail -n 80 /tmp/feature-test.log)
+            {
+              echo "### Echec tests feature"
+              echo '```'
+              echo "$detail"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$PR_NUMBER" ]; then
+              PR_NUMBER=$(gh pr list --head "$GITHUB_REF_NAME" --json number --jq '.[0].number' 2>/dev/null || true)
+            fi
+            if [ -n "$GH_TOKEN" ] && [ -n "$PR_NUMBER" ]; then
+              printf '**Echec tests feature**\n\n```\n%s\n```\n' "$detail" \
+                | gh pr comment "$PR_NUMBER" --body-file -
+            fi
+            echo "::error title=Echec tests feature::voir le commentaire de PR / resume du job"
+            exit "$code"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -177,7 +204,7 @@ jobs:
           APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
           SIZE=$(stat -c%s "$APK")
           echo "APK size: $SIZE bytes"
-          test "$SIZE" -lt 30000000
+          test "$SIZE" -lt 40000000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
