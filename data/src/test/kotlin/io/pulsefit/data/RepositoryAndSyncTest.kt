@@ -93,6 +93,7 @@ class WorkoutRepositoryTest {
             maxHeartRate = 160,
             avgPaceSecPerKm = null,
             elevationGainMeters = 180.0,
+            routeId = null,
         )
         repository.upsert(workout)
 
