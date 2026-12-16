@@ -72,11 +72,6 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideStorageApi(config: SupabaseConfig): io.pulsefit.network.storage.StorageApi =
-        io.pulsefit.network.storage.StorageApi(config = config)
-
-    @Provides
-    @Singleton
     fun provideSupabaseClient(config: SupabaseConfig, tokenState: TokenState): SupabaseClient =
         SupabaseClient(config = config, tokenProvider = { tokenState.accessToken() })
 
