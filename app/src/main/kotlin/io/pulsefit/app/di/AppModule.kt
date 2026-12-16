@@ -25,8 +25,11 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.json.Json
+
+private const val KEY_SESSION = "session"
 
 /**
  * Application-level wiring that lives above the data layer: dispatchers, the
@@ -97,9 +100,6 @@ object AppModule {
             prefs.edit { remove(KEY_SESSION) }
         }
 
-        private companion object {
-            const val KEY_SESSION = "session"
-        }
     }
 
     @Provides
@@ -115,11 +115,11 @@ object AppModule {
     fun provideSnapshotStore(dataStore: PfDataStore, json: Json): TrackerSnapshotStore =
         object : TrackerSnapshotStore {
             override suspend fun save(snapshot: TrackerSnapshot) {
-                dataStore.saveTrackerSnapshot(json.encodeToString(TrackerSnapshot.serializer(), snapshot.toSerializable()))
+                dataStore.saveTrackerSnapshot(json.encodeToString(TrackerSnapshotDto.serializer(), snapshot.toSerializable()))
             }
 
             override suspend fun load(): TrackerSnapshot? {
-                val raw = kotlinx.coroutines.flow.first(dataStore.trackerSnapshot) ?: return null
+                val raw = dataStore.trackerSnapshot.first() ?: return null
                 return runCatching { json.decodeFromString(TrackerSnapshotDto.serializer(), raw).toDomain() }.getOrNull()
             }
 

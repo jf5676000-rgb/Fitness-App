@@ -93,6 +93,7 @@ class ActivityViewModelTest {
                     maxHeartRate = 172,
                     avgPaceSecPerKm = 382,
                     elevationGainMeters = 24.0,
+                    routeId = null,
                 ),
             ),
         )

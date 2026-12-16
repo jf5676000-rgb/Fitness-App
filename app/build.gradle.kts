@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// GitHub Actions exposes unset secrets as empty strings; only configure signing
+// when a real keystore path was supplied.
+val releaseKeystorePath = System.getenv("PULSEFIT_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "io.pulsefit.app"
     compileSdk = 35
@@ -30,9 +34,8 @@ android {
     signingConfigs {
         create("release") {
             // Supplied by CI or a local keystore.properties; never committed.
-            val keystorePath = System.getenv("PULSEFIT_KEYSTORE_PATH")
-            if (keystorePath != null) {
-                storeFile = file(keystorePath)
+            if (releaseKeystorePath != null) {
+                storeFile = file(releaseKeystorePath)
                 storePassword = System.getenv("PULSEFIT_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("PULSEFIT_KEY_ALIAS")
                 keyPassword = System.getenv("PULSEFIT_KEY_PASSWORD")
@@ -50,7 +53,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (System.getenv("PULSEFIT_KEYSTORE_PATH") != null) {
+            if (releaseKeystorePath != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
             // R8 keeps the baseline profile fast path.
@@ -118,6 +121,7 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.ktor.client.okhttp)
     implementation(libs.androidx.health.connect.client)
     implementation(libs.play.services.location)
     implementation(libs.maplibre.android)

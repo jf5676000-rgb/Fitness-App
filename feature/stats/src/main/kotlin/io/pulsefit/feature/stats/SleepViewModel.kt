@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlin.math.max
 
@@ -62,7 +63,7 @@ class SleepViewModel @Inject constructor(
     }.flatMapLatest { (date, _, prefs) ->
         val locale = Format.localeFor(prefs.language)
         metrics.observeSleep(date).let { flow ->
-            kotlinx.coroutines.flow.map(flow) { session ->
+            flow.map<io.pulsefit.domain.model.SleepSession?, LoadState<SleepUiState>> { session ->
                 if (session == null) {
                     LoadState.Empty(EmptyReason.NoData)
                 } else {

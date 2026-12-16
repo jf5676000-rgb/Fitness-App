@@ -11,4 +11,12 @@
     <string name="cd_switch_off">Off</string>
     <string name="cd_badge_unlocked">Unlocked</string>
     <string name="cd_badge_locked">Locked</string>
+    <string name="action_retry">Try again</string>
+    <string name="metric_calories">Calories</string>
+    <string name="metric_distance">Distance</string>
+    <string name="workout_type_run">Run</string>
+    <string name="workout_type_ride">Ride</string>
+    <string name="workout_type_hike">Hike</string>
+    <string name="workout_type_walk">Walk</string>
+    <string name="workout_type_other">Workout</string>
 </resources>

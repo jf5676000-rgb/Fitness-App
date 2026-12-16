@@ -36,7 +36,6 @@ data class MetricTileUi(
 
 data class DetailsUiState(
     val period: StatsPeriod,
-    val period: StatsPeriod,
     val dateLabel: String,
     val headlineValue: String,
     val headlineUnit: String,
@@ -88,7 +87,6 @@ class DetailsViewModel @Inject constructor(
             val average = if (series.points.isEmpty()) 0f else series.points.map { it.value }.average().toFloat()
             LoadState.Ready(
                 DetailsUiState(
-                    period = period,
                     period = period,
                     dateLabel = Format.stepperLabel(date, LocalDate.now(), locale),
                     headlineValue = Format.thousands(total.toInt(), locale),

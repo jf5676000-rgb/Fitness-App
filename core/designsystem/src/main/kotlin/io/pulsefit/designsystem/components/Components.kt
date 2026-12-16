@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -370,7 +372,7 @@ fun DateStepper(
     }
 }
 
-private fun Modifier.minWidth(min: Dp) = this.then(androidx.compose.foundation.layout.widthIn(min = min))
+private fun Modifier.minWidth(min: Dp) = this.then(Modifier.widthIn(min = min))
 
 // -------------------------------------------------------------------- metric card
 
@@ -807,7 +809,7 @@ fun EmptyState(
         )
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
-            SecondaryButton(text = actionLabel, onClick = onAction, modifier = Modifier.minWidth(0.dp).then(androidx.compose.foundation.layout.widthIn(max = 260.dp)))
+            SecondaryButton(text = actionLabel, onClick = onAction, modifier = Modifier.minWidth(0.dp).widthIn(max = 260.dp))
         }
     }
 }
@@ -840,7 +842,7 @@ fun ErrorState(
         Spacer(Modifier.height(6.dp))
         Text(message, style = PfType.body, color = PfColors.TextSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
-        SecondaryButton(text = retryLabel, onClick = onRetry, modifier = Modifier.then(androidx.compose.foundation.layout.widthIn(max = 240.dp)))
+        SecondaryButton(text = retryLabel, onClick = onRetry, modifier = Modifier.widthIn(max = 240.dp))
     }
 }
 

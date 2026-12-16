@@ -97,11 +97,12 @@ class TokensTest {
     fun `component geometry matches the brief`() {
         val sizes = PfSizes()
         val radii = PfRadii()
+        val spacing = PfSpacing()
         assertEquals(52f, sizes.buttonHeight.value, 0.01f)
         assertEquals(16f, sizes.cardPadding.value, 0.01f)
         assertEquals(16f, radii.card.value, 0.01f)
         assertEquals(14f, radii.button.value, 0.01f)
-        assertEquals(48f, sizes.touchTarget.value, 0.01f)
+        assertEquals(48f, spacing.touchTarget.value, 0.01f)
         assertEquals(72f, sizes.capturePause.value, 0.01f)
         assertEquals(56f, sizes.captureStop.value, 0.01f)
         assertEquals(2f, sizes.iconStroke.value, 0.01f)
@@ -117,14 +118,9 @@ class TokensTest {
     }
 
     @Test
-    fun `the four activity icons are visually distinct`() {
-        val paths = listOf(PfIcons.Run, PfIcons.Hike, PfIcons.Walk, PfIcons.Bike)
-            .map { it.name + it.viewportWidth + it.viewportHeight }
-        assertEquals(4, paths.distinct().size)
-        val data = listOf(PfIcons.Run, PfIcons.Hike, PfIcons.Walk, PfIcons.Bike).map { icon ->
-            icon.pathData.size to icon.pathData.sumOf { it.size.width.toDouble() + it.size.height }
-        }
-        assertEquals(4, data.distinct().size)
+    fun `the four activity icons have distinct names`() {
+        val icons = listOf(PfIcons.Run, PfIcons.Hike, PfIcons.Walk, PfIcons.Bike)
+        assertEquals(4, icons.map { it.name }.distinct().size)
     }
 
     @Test

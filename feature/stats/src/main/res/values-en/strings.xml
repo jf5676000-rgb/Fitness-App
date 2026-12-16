@@ -18,7 +18,6 @@
     <string name="summary_empty_action">Set up Health Connect</string>
     <string name="summary_error_title">Data unavailable</string>
     <string name="summary_error_message">Could not read your data right now.</string>
-    <string name="metric_steps">steps</string>
     <string name="details_title">Details</string>
     <string name="details_chart_description">Calories bar chart by period, with a graduated axis</string>
     <string name="details_error_title">Statistics unavailable</string>
@@ -60,10 +59,7 @@
     <string name="achievements_counter">%1$d of %2$d unlocked</string>
     <string name="achievements_unlocked_on">Unlocked on %1$s</string>
     <string name="achievements_progress">Progress %1$s</string>
-    <string name="action_retry">Try again</string>
-    <string name="metric_calories">Calories</string>
     <string name="metric_steps">Steps</string>
-    <string name="metric_distance">Distance</string>
     <string name="metric_heart_rate">Heart rate</string>
     <string name="metric_bpm">bpm</string>
     <string name="summary_ring_description">Step goal progress: %1$s</string>
@@ -115,7 +111,7 @@
     <string name="achievement_explorer_criterion">Record 5 routes longer than 500 m.</string>
     <string name="achievement_streak_criterion">Move 7 days in a row.</string>
     <string name="achievements_progress_ratio">%1$s / %2$s %3$s</string>
-    <string name="unit_km">km</string>
     <string name="unit_count">days</string>
     <string name="sleep_quality_explanation">Computed from sleep duration (%1$d h %2$02d), the deep (%3$d %%) and REM (%4$d %%) shares, and the number of awakenings (%5$d).</string>
+    <string name="unit_km">km</string>
 </resources>

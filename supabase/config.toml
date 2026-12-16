@@ -18,6 +18,11 @@ major_version = 15
 enabled = true
 sql_paths = ["./seed.sql"]
 
+[db.tests]
+# `supabase test db` runs every file in this directory with psql + ON_ERROR_STOP.
+enabled = true
+sql_paths = ["./tests/*.sql"]
+
 [studio]
 enabled = true
 port = 54323
