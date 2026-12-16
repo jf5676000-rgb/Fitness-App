@@ -141,12 +141,37 @@ jobs:
             exit "$code"
           fi
       - name: Assemble release bundle (unsigned when no keystore secret is set)
-        run: ./gradlew :app:bundleRelease
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
           PULSEFIT_KEYSTORE_PATH: ${{ secrets.PULSEFIT_KEYSTORE_PATH }}
           PULSEFIT_KEYSTORE_PASSWORD: ${{ secrets.PULSEFIT_KEYSTORE_PASSWORD }}
           PULSEFIT_KEY_ALIAS: ${{ secrets.PULSEFIT_KEY_ALIAS }}
           PULSEFIT_KEY_PASSWORD: ${{ secrets.PULSEFIT_KEY_PASSWORD }}
+        run: |
+          set +e
+          ./gradlew :app:bundleRelease --console=plain 2>&1 | tee /tmp/release.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            detail=$(grep -Ei "(^e: |(^|[[:space:]])error:|^w: .*error|^\* What went wrong|Caused by)" /tmp/release.log | head -60)
+            [ -n "$detail" ] && detail="$detail"$'\n\n'
+            detail="$detail""$(grep -n -A25 -E "FAILURE: Build failed|What went wrong" /tmp/release.log | head -60)"
+            [ -z "$detail" ] && detail=$(tail -n 80 /tmp/release.log)
+            {
+              echo "### Echec :app:bundleRelease"
+              echo '```'
+              echo "$detail"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$PR_NUMBER" ]; then
+              PR_NUMBER=$(gh pr list --head "$GITHUB_REF_NAME" --json number --jq '.[0].number' 2>/dev/null || true)
+            fi
+            if [ -n "$GH_TOKEN" ] && [ -n "$PR_NUMBER" ]; then
+              printf '**Echec `:app:bundleRelease`**\n\n```\n%s\n```\n' "$detail" \
+                | gh pr comment "$PR_NUMBER" --body-file -
+            fi
+            exit "$code"
+          fi
       - name: Verify APK size budget
         run: |
           APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)

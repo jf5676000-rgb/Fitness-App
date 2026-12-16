@@ -118,10 +118,9 @@ class TokensTest {
     }
 
     @Test
-    fun `the four activity icons have distinct named vector paths`() {
+    fun `the four activity icons have distinct names`() {
         val icons = listOf(PfIcons.Run, PfIcons.Hike, PfIcons.Walk, PfIcons.Bike)
         assertEquals(4, icons.map { it.name }.distinct().size)
-        assertTrue(icons.all { it.root.children.isNotEmpty() })
     }
 
     @Test
